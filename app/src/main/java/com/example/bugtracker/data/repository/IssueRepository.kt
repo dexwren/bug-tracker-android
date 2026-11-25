@@ -69,7 +69,7 @@ class IssueRepository(
         var outcome = SyncOutcome.SUCCESS
         for (issue in dao.getPendingChanges()) {
             val result = when (issue.syncState) {
-                SyncState.PENDING_CREATE -> safeApiCall { api.create(issue.toDto()) }
+                SyncState.PENDING_CREATE -> safeApiCall { api.create(issue.localId, issue.toDto()) }
                 SyncState.PENDING_UPDATE -> safeApiCall { api.update(issue.remoteId!!, issue.toDto()) }
                 SyncState.PENDING_DELETE -> safeApiCall { api.delete(issue.remoteId!!) }
                 SyncState.SYNCED -> continue
