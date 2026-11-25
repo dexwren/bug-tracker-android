@@ -46,8 +46,9 @@ interface IssueDao {
     suspend fun hardDelete(localId: String)
 
     // ---- Sync bookkeeping ----
-    @Query("UPDATE issues SET remote_id = :remoteId, sync_state = 'SYNCED', sync_attempts = 0, last_sync_error = NULL WHERE local_id = :localId")
-    suspend fun markSynced(localId: String, remoteId: Long)
+    /** serverUpdatedAt keeps the pull cursor on the server clock, not the device clock. */
+    @Query("UPDATE issues SET remote_id = :remoteId, updated_at = :serverUpdatedAt, sync_state = 'SYNCED', sync_attempts = 0, last_sync_error = NULL WHERE local_id = :localId")
+    suspend fun markSynced(localId: String, remoteId: Long, serverUpdatedAt: Long)
 
     @Query("UPDATE issues SET sync_attempts = sync_attempts + 1, last_sync_error = :error WHERE local_id = :localId")
     suspend fun recordSyncFailure(localId: String, error: String)
