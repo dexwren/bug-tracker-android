@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.bugtracker"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.1"
         buildConfigField("String", "API_BASE_URL", "\"https://api.example.com/v1/\"")
     }
     buildFeatures { buildConfig = true }
