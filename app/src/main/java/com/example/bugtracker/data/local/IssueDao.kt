@@ -15,6 +15,10 @@ interface IssueDao {
     @Query("SELECT * FROM issues WHERE sync_state != 'PENDING_DELETE' ORDER BY created_at DESC")
     fun observeIssues(): Flow<List<IssueEntity>>
 
+    /** Drives the "N changes waiting to sync" banner. */
+    @Query("SELECT COUNT(*) FROM issues WHERE sync_state != 'SYNCED'")
+    fun observeUnsyncedCount(): Flow<Int>
+
     @Query("SELECT * FROM issues WHERE local_id = :localId")
     suspend fun getById(localId: String): IssueEntity?
 
