@@ -27,6 +27,8 @@ class IssueRepository(
 ) {
     fun observeIssues(): Flow<List<IssueEntity>> = dao.observeIssues()
 
+    fun observeUnsyncedCount(): Flow<Int> = dao.observeUnsyncedCount()
+
     suspend fun getIssue(localId: String): IssueEntity? = dao.getById(localId)
 
     // ------------------------------------------------------------- CRUD
